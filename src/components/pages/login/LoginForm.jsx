@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginForm() {
   const [name, setName] = useState("");
+
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setName(e.target.value);
@@ -9,8 +12,8 @@ export default function LoginForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Bonjour ${name}`);
     setName("");
+    navigate("/order/:id");
   };
 
   return (
@@ -23,6 +26,7 @@ export default function LoginForm() {
           onChange={handleChange}
           required
         />
+
         <button>Accéder à votre espace</button>
       </form>
     </>

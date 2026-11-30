@@ -1,17 +1,18 @@
 import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
 import "./App.css";
-import Login from "./components/pages/login/LoginForm";
 import LoginPage from "./components/pages/login/LoginPage";
+import { Routes, Route } from "react-router-dom";
+import OrderPage from "./components/pages/orderPage/OrderPage";
 
 function App() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <LoginPage />
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/order/:id" element={<OrderPage />} />
+      </Routes>
     </>
   );
 }
