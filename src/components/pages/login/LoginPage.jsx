@@ -18,24 +18,21 @@ const LoginPageStyled = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: fixed;
-  inset: 0;
+  gap: 40px;
 
-  ::before {
-    content: "";
-    background:
-      linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-      url(${burgerBackground});
+  content: "";
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url(${burgerBackground});
 
-    background-size: cover;
-    background-position: center;
-    background-blend-mode: darken;
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: darken;
 
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
-  }
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
 `;
