@@ -13,7 +13,7 @@ export default function LoginForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setName("");
-    navigate("/order/:id");
+    navigate(`/order/${name}`);
   };
 
   return (

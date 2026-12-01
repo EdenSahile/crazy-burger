@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./App.css";
 import LoginPage from "./components/pages/login/LoginPage";
 import { Routes, Route } from "react-router-dom";
-import OrderPage from "./components/pages/orderPage/OrderPage";
+import OrderPage from "./components/pages/order/OrderPage";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -11,7 +11,7 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={<LoginPage />} />
-        <Route path="/order/:id" element={<OrderPage />} />
+        <Route path="/order/:userName" element={<OrderPage />} />
       </Routes>
     </>
   );
