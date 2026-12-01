@@ -2,22 +2,25 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { theme } from "../../../theme";
-import { BsPersonCircle } from "react-icons/bs";
 import { IoChevronForwardOutline } from "react-icons/io5";
+import { BsPersonCircle } from "react-icons/bs";
+import { CiAirportSign1 } from "react-icons/ci";
+
+import InputForm from "./InputForm";
 
 export default function LoginForm() {
   const [name, setName] = useState("");
 
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
-    setName(e.target.value);
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     setName("");
     navigate(`/order/${name}`);
+  };
+
+  const handleChange = (e) => {
+    setName(e.target.value);
   };
 
   return (
@@ -28,18 +31,13 @@ export default function LoginForm() {
           <hr />
           <h2>Connectez-vous</h2>
         </div>
-
-        <div className="input-with-icon">
-          <BsPersonCircle className="icon" />
-
-          <input
-            type="text"
-            placeholder="Entrez votre prénom"
-            value={name}
-            onChange={handleChange}
-            required
-          />
-        </div>
+        <InputForm
+          value={name}
+          onChange={handleChange}
+          placeholder="Entrez votre prénom"
+          Icon={<BsPersonCircle className="icon" />}
+          required
+        />
 
         <button className="button-with-icon">
           <span>Accéder à mon espace</span>
@@ -74,37 +72,6 @@ const LoginFormStyled = styled.form`
     margin: 20px 10px 10px;
     color: white;
     font-size: 36px;
-  }
-
-  .input-with-icon {
-    /* border: 1px solid red; */
-    background-color: #fff;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    padding: 18px 24px;
-    margin: 18px 0; // could be handled in Parent too
-    /* white-space: nowrap; */
-
-    .icon {
-      font-size: 15px;
-      margin-right: 8px;
-      color: #93a2b1;
-      /* min-width: 1em; // that way, the icon size is */
-    }
-
-    input {
-      border: none;
-      font-size: 15px;
-      color: #17161a;
-      width: 100%;
-      /* display: flex; */
-    }
-
-    &::placeholder {
-      background: white;
-      color: lightgrey;
-    }
   }
 
   .button-with-icon {
