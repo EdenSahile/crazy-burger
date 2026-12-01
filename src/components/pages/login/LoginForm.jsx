@@ -4,9 +4,8 @@ import styled from "styled-components";
 import { theme } from "../../../theme";
 import { IoChevronForwardOutline } from "react-icons/io5";
 import { BsPersonCircle } from "react-icons/bs";
-import { CiAirportSign1 } from "react-icons/ci";
 
-import InputForm from "./InputForm";
+import TextInput from "../reusable-ui/TextInput";
 
 export default function LoginForm() {
   const [name, setName] = useState("");
@@ -31,7 +30,7 @@ export default function LoginForm() {
           <hr />
           <h2>Connectez-vous</h2>
         </div>
-        <InputForm
+        <TextInput
           value={name}
           onChange={handleChange}
           placeholder="Entrez votre prénom"

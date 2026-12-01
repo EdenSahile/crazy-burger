@@ -1,16 +1,16 @@
 import React from "react";
 import styled from "styled-components";
 
-export default function InputForm({ value, onChange, Icon, ...restProps }) {
+export default function TextInput({ value, onChange, Icon, ...restProps }) {
   return (
-    <InputFormStyled>
+    <TextInputStyled>
       {Icon && Icon}
       <input type="text" value={value} onChange={onChange} {...restProps} />
-    </InputFormStyled>
+    </TextInputStyled>
   );
 }
 
-const InputFormStyled = styled.div`
+const TextInputStyled = styled.div`
   background-color: #fff;
   border-radius: 5px;
   display: flex;
