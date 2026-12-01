@@ -32,7 +32,7 @@ const TextInputStyled = styled.div`
     color: #93a2b1;
     /* min-width: 1em; // that way, the icon size is */
   }
-  &::placeholder {
+  input::placeholder {
     background: white;
     color: lightgrey;
   }
