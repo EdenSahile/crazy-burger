@@ -22,19 +22,20 @@ const LogoStyled = styled.div`
     display: inline;
     text-align: center;
     color: #ffa01b;
-    font-size: 36px;
+    font-size: 90px;
     line-height: 1em;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 3.75px;
     font-family: "Amatic SC", cursive;
   }
 
   img {
     object-fit: contain;
     object-position: center;
-    height: 60px;
-    width: 80px; // for Safari and Firefox
-    margin: 0 5px;
+
+    height: 150px;
+    width: 200px;
+    margin: 0 12.5px;
   }
 `;
