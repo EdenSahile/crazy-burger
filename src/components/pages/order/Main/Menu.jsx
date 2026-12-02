@@ -12,10 +12,11 @@ export default function Menu() {
       {menu.map((produit) => {
         return (
           <Product
-            title={produit.title}
-            imageSource={produit.imageSource}
-            price={produit.price}
-            key={produit.id}
+            // title={produit.title}
+            // imageSource={produit.imageSource}
+            // price={produit.price}
+            // key={produit.id}
+            {...produit}
           />
         );
       })}
