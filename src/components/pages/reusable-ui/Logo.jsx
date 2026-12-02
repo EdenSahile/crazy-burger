@@ -1,15 +1,15 @@
 import React from "react";
 import styled from "styled-components";
 import logo from "../../../assets/images/logo.png";
-
+import { theme } from "../../../theme/index.js";
 export default function Logo() {
   return (
     <LogoStyled>
-      <span className="logoName">Crazy</span>
+      <span className="logoTitle">Crazy</span>
 
       <img src={logo} alt="Logo" />
 
-      <span className="logoName">burger</span>
+      <span className="logoTitle">burger</span>
     </LogoStyled>
   );
 }
@@ -17,25 +17,22 @@ export default function Logo() {
 const LogoStyled = styled.div`
   display: flex;
   align-items: center;
+  transform: scale(2.5);
 
-  .logoName {
-    display: inline;
-    text-align: center;
-    color: #ffa01b;
-    font-size: 90px;
-    line-height: 1em;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 3.75px;
-    font-family: "Amatic SC", cursive;
+  .logoTitle {
+    color: ${theme.colors.primary};
+    font-size: ${theme.fonts.size.P4};
+    font-weight: ${theme.fonts.weights.bold};
+    letter-spacing: 1.5px;
+    vertical-align: top;
+
+    font-family: "Amatic SC", sans-serif;
   }
 
   img {
     object-fit: contain;
     object-position: center;
-
-    height: 150px;
-    width: 200px;
-    margin: 0 12.5px;
+    width: 80px;
+    margin: 0 ${theme.gridUnit / 2};
   }
 `;

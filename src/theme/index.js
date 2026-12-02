@@ -17,8 +17,10 @@ const colors = {
   greyLight: "#e4e5e9",
   greyMedium: "#a7a8ad",
   greySemiDark: "#93a2b1",
+  greyExtraLight:"lightgrey",
   greyDark: "#6f737e",
   greyBlue: "#747b91",
+  loginLine:"#f56a2c"
 }
 
 const spacing = {
@@ -32,6 +34,7 @@ const spacing = {
 }
 
 const fonts = {
+size:{
   XXXS: "8px",
   XXS: "10px",
   XS: "12px",
@@ -42,16 +45,8 @@ const fonts = {
   P4: "36px",
   P5: "48px",
   P6: "60px",
-}
-const gridUnit = 8
-const borderRadius = {
-  subtle: 1,
-  round: "5px",
-  extraRound: "15px",
-  circle: "50%",
-}
-const shadows = {}
-const weights = {
+},
+weights :{
   light: 300,
   regular: 400,
   medium: 500,
@@ -60,13 +55,25 @@ const weights = {
   heavy: 800,
 }
 
+}
+
+
+const gridUnit = 8
+const borderRadius = {
+  subtle: 1,
+  round: "5px",
+  extraRound: "15px",
+  circle: "50%",
+}
+const shadows = {}
+
+
 export const theme = {
   colors,
   fonts,
   gridUnit,
   borderRadius,
   shadows,
-  weights,
-  spacing,
+    spacing,
 }
 
