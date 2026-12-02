@@ -2,9 +2,10 @@ import React from "react";
 import styled from "styled-components";
 import logo from "../../../assets/images/logo.png";
 import { theme } from "../../../theme/index.js";
-export default function Logo() {
+
+export default function Logo({ className, onClick }) {
   return (
-    <LogoStyled>
+    <LogoStyled className={className} onClick={onClick}>
       <span className="logoTitle">Crazy</span>
 
       <img src={logo} alt="Logo" />
@@ -17,7 +18,6 @@ export default function Logo() {
 const LogoStyled = styled.div`
   display: flex;
   align-items: center;
-  transform: scale(2.5);
 
   .logoTitle {
     color: ${theme.colors.primary};
