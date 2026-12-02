@@ -23,6 +23,7 @@ const ProductStyled = styled.div`
   height: 330px;
   width: 240px;
   margin-top: 50px;
+  padding: 20px;
 
   background-color: red;
   box-shadow: -8px 8px 20px 0px rgb(0 0 0 / 20%);
@@ -32,6 +33,7 @@ const ProductStyled = styled.div`
     height: 145px;
     padding: 50px 20px 15px 20px;
     border: 1 px solid purple;
+    margin-top: 30px;
     img {
       border: 1px solid green;
       width: 100%;
