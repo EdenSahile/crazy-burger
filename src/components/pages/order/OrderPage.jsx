@@ -8,17 +8,29 @@ export default function OrderPage() {
   const { userName } = useParams();
 
   return (
-    <div>
-      <h1>Bonjour {userName}</h1>
-      <Link to="/">
-        {/* <button> Déconnexion</button> */}
-        <OrderPageStyled label="Déconnexion" className="btn-deconnexion" />
-      </Link>
-    </div>
+    <OrderPageStyled>
+      <div className="container">
+        <div>
+          <h1>Bonjour {userName}</h1>
+          <Link to="/">
+            <button> Déconnexion</button>
+          </Link>
+        </div>
+      </div>
+    </OrderPageStyled>
   );
 }
 
-const OrderPageStyled = styled(PrimaryButton)`
-  background-color: red;
-  width: 50%;
+const OrderPageStyled = styled.div`
+  background-color: orange;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .container {
+    background-color: red;
+    height: 95vh;
+    width: 1400px;
+  }
 `;
