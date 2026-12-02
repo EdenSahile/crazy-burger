@@ -1,12 +1,13 @@
 import React from "react";
 import styled from "styled-components";
 import { theme } from "../../../../theme";
+import Menu from "./Menu";
 
 export default function Main() {
   return (
     <MainStyled>
       <div className="basket">Basket</div>
-      <div className="menu">Menu</div>
+      <Menu />
     </MainStyled>
   );
 }
@@ -22,8 +23,5 @@ const MainStyled = styled.main`
 
   .basket {
     background-color: pink;
-  }
-  .menu {
-    background-color: red;
   }
 `;
