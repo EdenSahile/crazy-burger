@@ -9,7 +9,7 @@ export default function Profile({ userName }) {
     <ProfileStyled>
       <div className="info">
         <p>
-          Hey, <span className="name">{userName}</span>
+          Hey, <span className="userName">{userName}</span>
         </p>
         <Link to="/">
           <div className="description">
@@ -31,6 +31,11 @@ const ProfileStyled = styled.div`
   min-width: 100px;
 
   padding-left: 50px;
+
+  .userName {
+    color: ${theme.colors.primary};
+    font-weight: ${theme.fonts.weights.bold};
+  }
 
   .info {
     text-align: right;

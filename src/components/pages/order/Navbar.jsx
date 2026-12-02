@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import Logo from "../reusable-ui/Logo";
 import NavbarRightSide from "./NavbarRightSide";
+import { theme } from "../../../theme";
 export default function Navbar({ userName }) {
   return (
     <NavbarStyled>
@@ -12,10 +13,11 @@ export default function Navbar({ userName }) {
 }
 
 const NavbarStyled = styled.nav`
-  border: 1px solid blue;
   height: 10vh;
   display: flex;
   justify-content: space-between;
   padding: 0 20px;
-  background-color: white;
+  background-color: ${theme.colors.white};
+  border-top-left-radius: ${theme.borderRadius.extraRound};
+  border-top-right-radius: ${theme.borderRadius.extraRound};
 `;
