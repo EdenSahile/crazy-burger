@@ -17,4 +17,5 @@ const NavbarStyled = styled.nav`
   display: flex;
   justify-content: space-between;
   padding: 0 20px;
+  background-color: white;
 `;
