@@ -2,9 +2,10 @@ import React from "react";
 import styled from "styled-components";
 import logo from "../../../assets/images/logo.png";
 import { theme } from "../../../theme/index.js";
-export default function Logo({ className }) {
+
+export default function Logo({ className, onClick }) {
   return (
-    <LogoStyled className={className}>
+    <LogoStyled className={className} onClick={onClick}>
       <span className="logoTitle">Crazy</span>
 
       <img src={logo} alt="Logo" />
