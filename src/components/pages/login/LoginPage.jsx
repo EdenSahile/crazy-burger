@@ -6,7 +6,7 @@ import burgerBackground from "../../../assets/images/burger-background.jpg";
 export default function LoginPage() {
   return (
     <LoginPageStyled>
-      <Logo />
+      <Logo className="logo-login-page" />
       <LoginForm />
     </LoginPageStyled>
   );
@@ -26,4 +26,8 @@ const LoginPageStyled = styled.main`
   background:
     linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
     url(${burgerBackground}) center / cover no-repeat;
+
+  .logo-login-page {
+    transform: scale(2.5);
+  }
 `;

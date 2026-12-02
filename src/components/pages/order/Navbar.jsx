@@ -5,7 +5,7 @@ import NavbarRightSide from "./NavbarRightSide";
 export default function Navbar({ userName }) {
   return (
     <NavbarStyled>
-      <div className="left-side">left-side </div>
+      <Logo />
       <NavbarRightSide userName={userName} />
     </NavbarStyled>
   );
@@ -16,8 +16,5 @@ const NavbarStyled = styled.nav`
   height: 10vh;
   display: flex;
   justify-content: space-between;
-
-  .left-side {
-    background-color: pink;
-  }
+  padding: 0 20px;
 `;
