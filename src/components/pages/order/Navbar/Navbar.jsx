@@ -1,9 +1,9 @@
 import React from "react";
 import styled from "styled-components";
-import Logo from "../reusable-ui/Logo";
+import Logo from "../../reusable-ui/Logo";
+import { theme } from "../../../../theme";
+import { refreshPage } from "../../../../utils/window";
 import NavbarRightSide from "./NavbarRightSide";
-import { theme } from "../../../theme";
-import { refreshPage } from "../../../utils/window";
 
 export default function Navbar({ userName }) {
   return (
