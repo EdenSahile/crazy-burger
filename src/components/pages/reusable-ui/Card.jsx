@@ -1,9 +1,9 @@
 import React from "react";
 import styled from "styled-components";
-import { theme } from "../../../../theme";
-import PrimaryButton from "../../reusable-ui/PrimaryButton";
+import { theme } from "../../../theme";
+import PrimaryButton from "./PrimaryButton";
 
-export default function Product({ title, imageSource, leftDescription }) {
+export default function Card({ title, imageSource, leftDescription }) {
   return (
     <ProductStyled className="produit">
       <div className="image">
