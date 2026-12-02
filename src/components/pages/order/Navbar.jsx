@@ -1,18 +1,12 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import styled from "styled-components";
 import Logo from "../reusable-ui/Logo";
+import NavbarRightSide from "./NavbarRightSide";
 export default function Navbar({ userName }) {
   return (
     <NavbarStyled>
       <div className="left-side">left-side </div>
-      <div className="right-side">
-        right-side
-        <h1>Bonjour {userName}</h1>
-        <Link to="/">
-          <button> Déconnexion</button>
-        </Link>
-      </div>
+      <NavbarRightSide userName={userName} />
     </NavbarStyled>
   );
 }
@@ -25,8 +19,5 @@ const NavbarStyled = styled.nav`
 
   .left-side {
     background-color: pink;
-  }
-  .right-side {
-    background-color: blue;
   }
 `;
