@@ -10,12 +10,14 @@ export default function OrderPage() {
   return (
     <OrderPageStyled>
       <div className="container">
-        <div>
+        <div className="navbar">
+          navbar
           <h1>Bonjour {userName}</h1>
           <Link to="/">
             <button> Déconnexion</button>
           </Link>
         </div>
+        <div className="main">Main</div>
       </div>
     </OrderPageStyled>
   );
@@ -29,8 +31,19 @@ const OrderPageStyled = styled.div`
   align-items: center;
 
   .container {
-    background-color: red;
+    background: red;
     height: 95vh;
     width: 1400px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navbar {
+    background: blue;
+    height: 10vh;
+  }
+  .main {
+    background-color: green;
+    flex: 1;
   }
 `;
