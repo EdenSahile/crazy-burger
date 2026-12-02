@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import LoginForm from "./LoginForm";
 import Logo from "../reusable-ui/Logo";
-import burgerBackground from "../../../assets/images/burger-background.jpg";
+import burgerBackground from "../../../../public/images/burger-background.jpg";
 
 export default function LoginPage() {
   return (
