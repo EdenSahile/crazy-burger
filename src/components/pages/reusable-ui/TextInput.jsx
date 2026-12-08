@@ -28,7 +28,7 @@ const TextInputStyled = styled.div`
     /* display: flex; */
   }
   .icon {
-    font-size: ${theme.fonts.size.P0};
+    font-size: ${theme.fonts.size.SM};
     margin-right: 8px;
     color: ${theme.colors.greySemiDark};
     /* min-width: 1em; // that way, the icon size is */
