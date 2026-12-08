@@ -1,15 +1,26 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import Profile from "./Profile";
-import { ToastContainer } from "react-toastify/unstyled";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import ToggleButton from "./ToggleButton";
 import { theme } from "../../../../theme";
 
 export default function NavbarRightSide({ userName }) {
+  const [isChecked, setIsChecked] = useState(false);
+
+  const onToggle = () => {
+    setIsChecked((prev) => !prev);
+  };
+
   return (
     <NavbarRightSideStyled>
-      <ToggleButton className="admin-button" />
-      <ToastContainer className="toaster" bodyClassName="body-toast" />
+      <ToggleButton
+        className="admin-button"
+        isChecked={isChecked}
+        onToggle={onToggle}
+      />
+
       <Profile userName={userName} />
     </NavbarRightSideStyled>
   );

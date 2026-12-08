@@ -5,8 +5,8 @@ import { theme } from "../../../../theme";
 export default function ToggleButton({
   isChecked,
   onToggle,
-  labelIfChecked = "Fermer",
-  labelIfUnchecked = "Ouvrir",
+  labelIfChecked = "Désactiver le mode admin",
+  labelIfUnchecked = "Activer le mode admin",
 }) {
   return (
     <ToggleButtonStyled>
