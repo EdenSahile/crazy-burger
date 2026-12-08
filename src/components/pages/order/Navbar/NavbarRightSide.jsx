@@ -7,21 +7,38 @@ import ToggleButton from "./ToggleButton";
 import { theme } from "../../../../theme";
 
 export default function NavbarRightSide({ userName }) {
-  const [isChecked, setIsChecked] = useState(false);
+  const [isModeAdmin, setIsModeAdmin] = useState(false);
 
   const onToggle = () => {
-    setIsChecked((prev) => !prev);
+    setIsModeAdmin((prev) => !prev);
+
+    if (!isModeAdmin) {
+      toast.info("Mode admin activé", {
+        // icon: <FaUserSecret size={30} />,
+        theme: "dark",
+        position: "bottom-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+      });
+    }
   };
 
   return (
     <NavbarRightSideStyled>
       <ToggleButton
         className="admin-button"
-        isChecked={isChecked}
+        isModeAdmin={isModeAdmin}
         onToggle={onToggle}
+        labelIfChecked="Désactiver le mode admin"
+        labelIfUnchecked="Activer le mode admin"
       />
 
       <Profile userName={userName} />
+      <ToastContainer className="toaster" bodyClassName="body-toast" />
     </NavbarRightSideStyled>
   );
 }

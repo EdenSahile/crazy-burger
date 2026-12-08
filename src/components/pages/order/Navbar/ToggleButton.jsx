@@ -3,10 +3,10 @@ import styled from "styled-components";
 import { theme } from "../../../../theme";
 
 export default function ToggleButton({
-  isChecked,
+  isModeAdmin,
   onToggle,
-  labelIfChecked = "Désactiver le mode admin",
-  labelIfUnchecked = "Activer le mode admin",
+  labelIfChecked = "Fermer",
+  labelIfUnchecked = "Ouvrir",
 }) {
   return (
     <ToggleButtonStyled>
@@ -14,7 +14,7 @@ export default function ToggleButton({
         type="checkbox"
         className="toggle"
         id="rounded"
-        checked={isChecked}
+        checked={isModeAdmin}
         onChange={onToggle}
       />
       <label
@@ -90,6 +90,7 @@ const ToggleButtonStyled = styled.div`
 
     &.toggle:not(:checked) + label {
       background-color: ${theme.colors.background_dark};
+
       /* text-align: right; */
     }
 
