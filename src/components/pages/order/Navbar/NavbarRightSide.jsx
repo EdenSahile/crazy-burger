@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import Profile from "./Profile";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import ToggleButton from "./ToggleButton";
-import { theme } from "../../../../theme";
+import ToastAdmin from "./ToastAdmin";
 
 export default function NavbarRightSide({ userName }) {
   const [isModeAdmin, setIsModeAdmin] = useState(false);
@@ -38,7 +37,7 @@ export default function NavbarRightSide({ userName }) {
       />
 
       <Profile userName={userName} />
-      <ToastContainer className="toaster" bodyClassName="body-toast" />
+      <ToastAdmin />
     </NavbarRightSideStyled>
   );
 }
@@ -50,23 +49,5 @@ const NavbarRightSideStyled = styled.div`
 
   .admin-button {
     background-color: lightblue;
-  }
-
-  .toaster {
-    max-width: 300px;
-  }
-
-  .Toastify__toast.Toastify__toast-theme--dark.Toastify__toast--info {
-    background: ${theme.colors.background_dark};
-  }
-
-  .body-toast {
-    .Toastify__toast-icon.Toastify--animate-icon.Toastify__zoom-enter {
-      margin-right: 20px;
-      margin-left: 5px;
-    }
-    div {
-      line-height: 1.3em;
-    }
   }
 `;
