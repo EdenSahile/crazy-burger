@@ -1,12 +1,13 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
 import styled from "styled-components";
 import Profile from "./Profile";
 import { toast } from "react-toastify";
 import ToggleButton from "./ToggleButton";
 import ToastAdmin from "./ToastAdmin";
+import OrderContext from "../../../../context/OrderContext";
 
-export default function NavbarRightSide({ userName }) {
-  const [isModeAdmin, setIsModeAdmin] = useState(false);
+export default function NavbarRightSide() {
+  const { isModeAdmin, setIsModeAdmin } = useContext(OrderContext);
 
   const onToggle = () => {
     setIsModeAdmin((prev) => !prev);
@@ -29,14 +30,13 @@ export default function NavbarRightSide({ userName }) {
   return (
     <NavbarRightSideStyled>
       <ToggleButton
-        className="admin-button"
-        isModeAdmin={isModeAdmin}
+        // className="admin-button"
         onToggle={onToggle}
         labelIfChecked="Désactiver le mode admin"
         labelIfUnchecked="Activer le mode admin"
       />
 
-      <Profile userName={userName} />
+      <Profile />
       <ToastAdmin />
     </NavbarRightSideStyled>
   );
