@@ -2,8 +2,8 @@ import React, { useContext } from "react";
 import styled from "styled-components";
 import { theme } from "../../../../theme";
 import Menu from "./Menu";
-import Admin from "./Admin";
 import OrderContext from "../../../../context/OrderContext";
+import Admin from "./Admin/Admin";
 
 export default function Main() {
   const { isModeAdmin, setIsModeAdmin } = useContext(OrderContext);
