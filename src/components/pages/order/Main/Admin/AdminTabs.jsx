@@ -17,16 +17,19 @@ export default function AdminTabs() {
     setIsEditSelected,
   } = useContext(OrderContext);
 
-  const selectAddTab = () => {
+  const selectTab = (tabSelected) => {
     setIsCollapsed(false);
-    setIsAddSelected((prev) => !prev);
-    setIsEditSelected(false);
-  };
 
-  const selectEditTab = () => {
-    setIsCollapsed(false);
-    setIsEditSelected((prev) => !prev);
-    setIsAddSelected(false);
+    if (tabSelected === "add") {
+      setIsAddSelected((prev) => !prev);
+      setIsEditSelected(false);
+    }
+
+    if (tabSelected === "edit") {
+      setIsEditSelected((prev) => !prev);
+
+      setIsAddSelected(false);
+    }
   };
 
   return (
@@ -40,14 +43,15 @@ export default function AdminTabs() {
       />
       <Tab
         Icon={<AiOutlinePlus />}
-        onClick={selectAddTab}
+        // onClick={selectAddTab}
+        onClick={() => selectTab("add")}
         className={isAddSelected ? "is-active" : ""}
         label="Ajouter un produit"
       />
 
       <Tab
         Icon={<MdModeEditOutline />}
-        onClick={selectEditTab}
+        onClick={() => selectTab("edit")}
         className={isEditSelected ? "is-active" : ""}
         label="Modifer un produit"
       />
