@@ -1,11 +1,10 @@
-import React, { useState } from "react";
 import styled from "styled-components";
 import { theme } from "../../../../../theme";
 
 export default function Tab({ Icon, onClick, className, label }) {
   return (
     <TabStyled onClick={onClick} className={className}>
-      <div className="icon ">{Icon && Icon}</div>
+      <div className="icon "> {Icon}</div>
       {label && <span className="label">{label}</span>}
     </TabStyled>
   );
