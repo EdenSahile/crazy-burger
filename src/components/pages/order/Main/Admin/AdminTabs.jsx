@@ -15,53 +15,65 @@ export default function AdminTabs() {
     setIsAddSelected,
     isEditSelected,
     setIsEditSelected,
+    currentTabSelected,
+    setCurrentTabSelected,
   } = useContext(OrderContext);
 
   const selectTab = (tabSelected) => {
     setIsCollapsed(false);
 
-    if (tabSelected === "add") {
-      setIsAddSelected((prev) => !prev);
-      setIsEditSelected(false);
-    }
+    // if (tabSelected === "add") {
+    //   setIsAddSelected(true);
+    //   setIsEditSelected(false);
+    // }
 
-    if (tabSelected === "edit") {
-      setIsEditSelected((prev) => !prev);
+    // if (tabSelected === "edit") {
+    //   setIsEditSelected(true);
 
-      setIsAddSelected(false);
-    }
+    //   setIsAddSelected(false);
+    // }
+
+    setCurrentTabSelected(tabSelected);
   };
 
   const tabsConfig = [
+    // {
+    //   index: "collapse",
+    //   label: "",
+    //   Icon: isCollapsed ? <FiChevronUp /> : <FiChevronDown />,
+    //   onClick: () => {
+    //     setIsCollapsed((prev) => !prev);
+    //   },
+    //   className: isCollapsed ? "is-active" : "",
+    // },
     {
-      key: "collapse",
-      label: "",
-      Icon: isCollapsed ? <FiChevronUp /> : <FiChevronDown />,
-      onClick: () => {
-        setIsCollapsed((prev) => !prev);
-      },
-      className: isCollapsed ? "is-active" : "",
-    },
-    {
-      key: "add",
+      index: "add",
       label: "Ajouter un produit",
       Icon: <AiOutlinePlus />,
-      onClick: () => selectTab("add"),
-      className: isAddSelected ? "is-active" : "",
+      className: currentTabSelected === "add" ? "is-active" : "",
     },
     {
-      key: "edit",
+      index: "edit",
       label: "Modifier un produit",
       Icon: <MdModeEditOutline />,
-      onClick: () => selectTab("edit"),
-      className: isEditSelected ? "is-active" : "",
+      className: currentTabSelected === "edit" ? "is-active" : "",
     },
   ];
 
   return (
     <AdminTabsStyled>
-      {tabsConfig.map(({ key, ...tabProps }) => {
-        return <Tab key={key} {...tabProps} />;
+      <Tab
+        Icon={isCollapsed ? <FiChevronUp /> : <FiChevronDown />}
+        onClick={() => {
+          setIsCollapsed((prev) => !prev);
+        }}
+        className={isCollapsed ? "is-active" : ""}
+      />
+
+      {tabsConfig.map(({ index, onClick, ...tabProps }) => {
+        return (
+          <Tab key={index} onClick={() => selectTab(index)} {...tabProps} />
+        );
       })}
     </AdminTabsStyled>
   );

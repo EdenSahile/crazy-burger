@@ -10,4 +10,6 @@ export default createContext({
   setIsAddSelected: () => {},
   isEditSelected: false,
   setIsEditSelected: () => {},
+  currentTabSelected: "",
+  setCurrentTabSelected: () => {},
 });
