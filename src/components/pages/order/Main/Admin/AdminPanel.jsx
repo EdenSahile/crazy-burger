@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { theme } from "../../../../../theme";
 
 export default function AdminPanel() {
-  return <AdminPanelStyled>AdminPanel</AdminPanelStyled>;
+  return <AdminPanelStyled>AdminPane</AdminPanelStyled>;
 }
 
 const AdminPanelStyled = styled.div`

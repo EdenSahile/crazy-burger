@@ -21,7 +21,6 @@ export default function Main() {
 
 const MainStyled = styled.div`
   background: ${theme.colors.background_white};
-  border: 3px solid green;
   height: calc(95vh - 10vh);
 
   border-bottom-left-radius: ${theme.borderRadius.extraRound};
