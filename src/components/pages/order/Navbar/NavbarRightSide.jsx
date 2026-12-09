@@ -31,6 +31,7 @@ export default function NavbarRightSide() {
     <NavbarRightSideStyled>
       <ToggleButton
         // className="admin-button"
+        checked={isModeAdmin}
         onToggle={onToggle}
         labelIfChecked="Désactiver le mode admin"
         labelIfUnchecked="Activer le mode admin"

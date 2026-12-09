@@ -1,12 +1,34 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import styled from "styled-components";
 import Tab from "./Tab";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { AiOutlinePlus } from "react-icons/ai";
-
+import { MdModeEditOutline } from "react-icons/md";
 import { theme } from "../../../../../theme";
+import OrderContext from "../../../../../context/OrderContext";
 
-export default function AdminTabs({ setIsCollapsed, isCollapsed }) {
+export default function AdminTabs() {
+  const {
+    isCollapsed,
+    setIsCollapsed,
+    isAddSelected,
+    setIsAddSelected,
+    isEditSelected,
+    setIsEditSelected,
+  } = useContext(OrderContext);
+
+  const selectAddTab = () => {
+    setIsCollapsed(false);
+    setIsAddSelected((prev) => !prev);
+    setIsEditSelected(false);
+  };
+
+  const selectEditTab = () => {
+    setIsCollapsed(false);
+    setIsEditSelected((prev) => !prev);
+    setIsAddSelected(false);
+  };
+
   return (
     <AdminTabsStyled>
       <Tab
@@ -18,11 +40,16 @@ export default function AdminTabs({ setIsCollapsed, isCollapsed }) {
       />
       <Tab
         Icon={<AiOutlinePlus />}
-        onClick={() => {
-          setIsCollapsed((prev) => !prev);
-        }}
-        className={isCollapsed ? "is-active" : ""}
+        onClick={selectAddTab}
+        className={isAddSelected ? "is-active" : ""}
         label="Ajouter un produit"
+      />
+
+      <Tab
+        Icon={<MdModeEditOutline />}
+        onClick={selectEditTab}
+        className={isEditSelected ? "is-active" : ""}
+        label="Modifer un produit"
       />
     </AdminTabsStyled>
   );

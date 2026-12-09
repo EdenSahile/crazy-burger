@@ -7,16 +7,15 @@ export default function ToggleButton({
   onToggle,
   labelIfChecked = "Fermer",
   labelIfUnchecked = "Ouvrir",
+  checked,
 }) {
-  const { isModeAdmin } = useContext(OrderContext);
-
   return (
     <ToggleButtonStyled>
       <input
         type="checkbox"
         className="toggle"
         id="rounded"
-        checked={isModeAdmin}
+        checked={checked}
         onChange={onToggle}
       />
       <label
