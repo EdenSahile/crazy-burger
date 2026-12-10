@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useState } from "react";
 import styled from "styled-components";
 import Navbar from "./Navbar/Navbar";
 import { theme } from "../../../theme";
