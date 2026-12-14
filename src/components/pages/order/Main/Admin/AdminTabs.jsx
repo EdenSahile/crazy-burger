@@ -5,7 +5,7 @@ import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 import { theme } from "../../../../../theme";
 import OrderContext from "../../../../../context/OrderContext";
-import { getTabsConfig } from "./ getTabsConfig ";
+import { getTabsConfig } from "./getTabsConfig";
 
 export default function AdminTabs() {
   const {
@@ -20,7 +20,7 @@ export default function AdminTabs() {
     setCurrentTabSelected(tabSelected); // réactualise l'onglet sélectionné
   };
 
-  const tabs = getTabsConfig(currentTabSelected);
+  const tabs = getTabsConfig();
 
   return (
     <AdminTabsStyled>
@@ -32,9 +32,14 @@ export default function AdminTabs() {
         className={isCollapsed ? "is-active" : ""}
       />
 
-      {tabs.map(({ index, onClick, ...tabProps }) => {
+      {tabs.map(({ index, ...tabProps }) => {
         return (
-          <Tab key={index} onClick={() => selectTab(index)} {...tabProps} />
+          <Tab
+            key={index}
+            {...tabProps}
+            onClick={() => selectTab(index)}
+            className={currentTabSelected === index ? "is-active" : ""}
+          />
         );
       })}
     </AdminTabsStyled>

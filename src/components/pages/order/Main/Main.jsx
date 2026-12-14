@@ -6,7 +6,7 @@ import OrderContext from "../../../../context/OrderContext";
 import Admin from "./Admin/Admin";
 
 export default function Main() {
-  const { isModeAdmin, setIsModeAdmin } = useContext(OrderContext);
+  const { isModeAdmin } = useContext(OrderContext);
 
   return (
     <MainStyled className="main">

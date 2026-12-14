@@ -2,17 +2,16 @@ import React, { useContext } from "react";
 import styled from "styled-components";
 import { theme } from "../../../../../theme";
 import OrderContext from "../../../../../context/OrderContext";
+import { getTabsConfig, getTabSelected } from "./getTabsConfig";
 
 export default function AdminPanel() {
-  const { isAddSelected, setIsAddSelected, isEditSelected, setIsEditSelected } =
-    useContext(OrderContext);
+  const { currentTabSelected } = useContext(OrderContext);
 
-  return (
-    <AdminPanelStyled>
-      {isAddSelected && "Ajouter un produit"}
-      {isEditSelected && "Modifier un produit"}
-    </AdminPanelStyled>
-  );
+  const tabs = getTabsConfig();
+
+  const activeTab = getTabSelected(tabs, currentTabSelected);
+
+  return <AdminPanelStyled>{activeTab?.label}</AdminPanelStyled>;
 }
 
 const AdminPanelStyled = styled.div`
