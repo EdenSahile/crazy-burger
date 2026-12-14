@@ -1,10 +1,12 @@
 import React from "react";
 import { BsPersonCircle } from "react-icons/bs";
 import styled from "styled-components";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { theme } from "../../../../theme";
 
-export default function Profile({ userName }) {
+export default function Profile() {
+  const { userName } = useParams();
+
   return (
     <ProfileStyled>
       <div className="info">

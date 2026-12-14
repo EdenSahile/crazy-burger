@@ -5,11 +5,11 @@ import { theme } from "../../../../theme";
 import { refreshPage } from "../../../../utils/window";
 import NavbarRightSide from "./NavbarRightSide";
 
-export default function Navbar({ userName }) {
+export default function Navbar() {
   return (
     <NavbarStyled>
       <Logo className={"logo-order-page"} onClick={refreshPage} />
-      <NavbarRightSide userName={userName} />
+      <NavbarRightSide />
     </NavbarStyled>
   );
 }

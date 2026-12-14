@@ -1,20 +1,33 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useState } from "react";
 import styled from "styled-components";
 import Navbar from "./Navbar/Navbar";
 import { theme } from "../../../theme";
 import Main from "./Main/Main";
+import OrderContext from "../../../context/OrderContext";
 
 export default function OrderPage() {
-  const { userName } = useParams();
+  const [isModeAdmin, setIsModeAdmin] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [currentTabSelected, setCurrentTabSelected] = useState("add");
+
+  const mycontextValue = {
+    isModeAdmin,
+    setIsModeAdmin,
+    isCollapsed,
+    setIsCollapsed,
+    currentTabSelected,
+    setCurrentTabSelected,
+  };
 
   return (
-    <OrderPageStyled>
-      <div className="container">
-        <Navbar userName={userName} />
-        <Main />
-      </div>
-    </OrderPageStyled>
+    <OrderContext.Provider value={mycontextValue}>
+      <OrderPageStyled>
+        <div className="container">
+          <Navbar />
+          <Main />
+        </div>
+      </OrderPageStyled>
+    </OrderContext.Provider>
   );
 }
 

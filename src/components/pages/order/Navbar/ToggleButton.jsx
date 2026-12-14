@@ -1,12 +1,13 @@
-import React from "react";
+import React, { useContext } from "react";
 import styled from "styled-components";
 import { theme } from "../../../../theme";
+import OrderContext from "../../../../context/OrderContext";
 
 export default function ToggleButton({
-  isModeAdmin,
   onToggle,
   labelIfChecked = "Fermer",
   labelIfUnchecked = "Ouvrir",
+  checked,
 }) {
   return (
     <ToggleButtonStyled>
@@ -14,7 +15,7 @@ export default function ToggleButton({
         type="checkbox"
         className="toggle"
         id="rounded"
-        checked={isModeAdmin}
+        checked={checked}
         onChange={onToggle}
       />
       <label
